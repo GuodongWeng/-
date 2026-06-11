@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>世界杯竞猜积分榜</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="assets/pitch.svg" alt="" class="brand-visual">
+          <div>
+            <div class="brand-title">世界杯竞猜</div>
+            <div class="brand-subtitle">微信群 Web 版</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-button active" data-view="predict" type="button">
+            <span class="nav-icon" aria-hidden="true">●</span>
+            <span>竞猜</span>
+          </button>
+          <button class="nav-button" data-view="matches" type="button">
+            <span class="nav-icon" aria-hidden="true">▣</span>
+            <span>赛程</span>
+          </button>
+          <button class="nav-button" data-view="ranking" type="button">
+            <span class="nav-icon" aria-hidden="true">▲</span>
+            <span>排行</span>
+          </button>
+          <button class="nav-button" data-view="admin" type="button">
+            <span class="nav-icon" aria-hidden="true">◆</span>
+            <span>管理</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-meta">
+          <div class="meta-label">当前用户</div>
+          <div class="profile-pill">
+            <span class="mini-avatar" id="sidebarAvatar">我</span>
+            <span id="sidebarName">我</span>
+          </div>
+          <div class="meta-label">竞猜池</div>
+          <div class="pool-name" id="sidebarPool">朋友群世界杯竞猜</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">当前竞猜池</div>
+            <h1 id="poolTitle">朋友群世界杯竞猜</h1>
+            <p id="poolMeta">0 人参与 · 0 场已结算</p>
+          </div>
+          <div class="profile-actions">
+            <label class="field compact-field">
+              <span>昵称</span>
+              <input id="nicknameInput" type="text" maxlength="12" autocomplete="off">
+            </label>
+            <button class="button primary" id="saveNickname" type="button">保存</button>
+            <button class="button ghost" id="copyPageLink" type="button">复制链接</button>
+          </div>
+        </header>
+
+        <section class="view active" id="view-predict" aria-labelledby="predictHeading">
+          <div class="dashboard-grid">
+            <div class="score-hero">
+              <div>
+                <div class="eyebrow">我的战绩</div>
+                <h2 id="predictHeading">本轮竞猜</h2>
+                <p id="mySummary">暂无积分</p>
+              </div>
+              <div class="hero-number" id="myTotalPoints">0</div>
+            </div>
+            <div class="stat-panel">
+              <span>待竞猜</span>
+              <strong id="openMatchCount">0</strong>
+            </div>
+            <div class="stat-panel gold">
+              <span>已提交</span>
+              <strong id="submittedMatchCount">0</strong>
+            </div>
+            <div class="stat-panel blue">
+              <span>当前名次</span>
+              <strong id="myRank">-</strong>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="section-title">比分竞猜</div>
+            <div class="tabs" id="predictRoundTabs" role="tablist" aria-label="竞猜轮次"></div>
+          </div>
+          <div class="match-grid" id="predictionList"></div>
+        </section>
+
+        <section class="view" id="view-matches" aria-labelledby="matchesHeading">
+          <div class="toolbar">
+            <div>
+              <div class="eyebrow">赛程与结果</div>
+              <h2 id="matchesHeading" class="section-heading">全部比赛</h2>
+            </div>
+            <div class="tabs" id="matchRoundTabs" role="tablist" aria-label="赛程轮次"></div>
+          </div>
+          <div class="timeline" id="matchTimeline"></div>
+        </section>
+
+        <section class="view" id="view-ranking" aria-labelledby="rankingHeading">
+          <div class="toolbar">
+            <div>
+              <div class="eyebrow">实时积分</div>
+              <h2 id="rankingHeading" class="section-heading">排行榜</h2>
+            </div>
+            <div class="tabs" id="rankingTabs" role="tablist" aria-label="排行范围"></div>
+          </div>
+          <div class="ranking-layout">
+            <div class="leader-board" id="leaderBoard"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>排名</th>
+                    <th>成员</th>
+                    <th>积分</th>
+                    <th>全中</th>
+                    <th>已投</th>
+                  </tr>
+                </thead>
+                <tbody id="rankingRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-admin" aria-labelledby="adminHeading">
+          <div class="toolbar">
+            <div>
+              <div class="eyebrow">本地协作</div>
+              <h2 id="adminHeading" class="section-heading">群竞猜管理</h2>
+            </div>
+            <button class="button danger" id="resetDemo" type="button">重置</button>
+          </div>
+
+          <div class="admin-grid">
+            <div class="tool-panel">
+              <div class="section-title">竞猜池</div>
+              <label class="field">
+                <span>名称</span>
+                <input id="poolNameInput" type="text" maxlength="24">
+              </label>
+              <button class="button primary full" id="savePoolName" type="button">保存竞猜池</button>
+            </div>
+
+            <div class="tool-panel">
+              <div class="section-title">我的竞猜码</div>
+              <textarea id="exportCode" readonly rows="5"></textarea>
+              <div class="button-row">
+                <button class="button primary" id="makeExportCode" type="button">生成</button>
+                <button class="button ghost" id="copyExportCode" type="button">复制</button>
+              </div>
+            </div>
+
+            <div class="tool-panel">
+              <div class="section-title">导入竞猜码</div>
+              <textarea id="importCode" rows="5" placeholder="粘贴群友竞猜码"></textarea>
+              <button class="button primary full" id="importPredictionCode" type="button">导入成员</button>
+            </div>
+
+            <div class="tool-panel">
+              <div class="section-title">房间快照</div>
+              <textarea id="roomCode" rows="5" placeholder="房间快照码"></textarea>
+              <div class="button-row">
+                <button class="button ghost" id="exportRoom" type="button">导出</button>
+                <button class="button primary" id="importRoom" type="button">导入</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="section-title">赛果录入</div>
+            <div class="result-list" id="resultList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
